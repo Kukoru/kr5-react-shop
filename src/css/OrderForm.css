@@ -1,0 +1,56 @@
+.order-form-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md); /* Расстояние между полями */
+}
+
+.order-form__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-form__label {
+  margin-bottom: var(--space-xs);
+  font-weight: 500;
+}
+
+.order-form__input,
+.order-form__textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.order-form__textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Чекбокс занимает всю ширину формы */
+.order-form__field--checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  grid-column: 1 / -1; /* Если вдруг останется сетка */
+}
+
+.order-form__field--checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+/* Блок кнопок */
+.order-form__actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center; /* Прижать вправо или center для центра */
+  margin-top: var(--space-lg);
+}

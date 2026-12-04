@@ -1,0 +1,6 @@
+.site-footer {
+  text-align: center; /* Центрирует текст */
+  padding: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}

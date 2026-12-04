@@ -1,0 +1,56 @@
+/* src/pages/HomePage.css */
+
+/* Герой-секция */
+.hero {
+  max-width: var(--container-width);
+  margin: var(--space-lg) auto var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-surface-accent);
+  border-radius: var(--radius-lg);
+}
+
+.hero h1 {
+  margin-top: 0;
+}
+
+/* Секции */
+.section {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--space-lg);
+}
+
+.section h2 {
+  margin-top: 0;
+}
+
+/* Список преимуществ */
+.advantages-list {
+  padding-left: var(--space-lg);
+}
+
+.advantages-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Информационный блок сбоку */
+.aside-info {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 4px solid var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.aside-info h2 {
+  margin-top: 0;
+}
+
+/* Центрированный текст-подсказка */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}

@@ -1,0 +1,37 @@
+.welcome-banner {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.welcome-banner__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.welcome-banner__text {
+  flex: 1;
+  font-size: 16px;
+}
+
+.welcome-banner__close {
+  padding: 4px 12px;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-white);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.welcome-banner__close:hover {
+  opacity: 0.8;
+}
