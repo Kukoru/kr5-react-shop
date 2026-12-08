@@ -2,7 +2,7 @@ import { useState } from 'react';
 import ProductList from '../components/ProductList';
 import '../css/CatalogPage.css'; // Создадим этот файл чуть позже
 
-export default function CatalogPage() {
+export default function CatalogPage({ onAdd }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
@@ -34,7 +34,8 @@ export default function CatalogPage() {
       </div>
 
       {/* Список товаров */}
-      <ProductList searchQuery={searchQuery} selectedCategory={selectedCategory} />
+      <ProductList searchQuery={searchQuery} selectedCategory={selectedCategory} onAddToCart={onAdd}/>
+      
     </section>
   );
 }

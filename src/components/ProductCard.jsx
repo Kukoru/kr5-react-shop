@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import '../css/ProductCard.css'; // создадим этот файл стилей чуть позже
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onAddToCart }) {
   const { id, title, price, image, category, isAvailable, badge, oldPrice } = product;
 
   return (
@@ -26,16 +26,32 @@ export default function ProductCard({ product }) {
 
       {/* Кнопки действий */}
       <div className="product-card__actions">
-        <Link to={`/product/${id}`} className="button button--secondary product-card__button">Подробнее</Link>
-        
-        {/* Кнопка Заказать теперь ведет на страницу оформления */}
+        {/* Кнопка просмотра деталей */}
         <Link 
-          to={`/order?productId=${id}`} 
+          to={`/product/${id}`} 
+          className="button button--secondary product-card__button"
+        >
+          Подробнее
+        </Link>
+
+        {/* Кнопка Добавить в корзину (для счетчика) */}
+        <button 
+          onClick={() => onAddToCart && onAddToCart(product)} 
+          disabled={!isAvailable} 
           className="button button--primary product-card__button"
-          disabled={!isAvailable}
           style={{ pointerEvents: !isAvailable ? 'none' : 'auto', opacity: !isAvailable ? 0.6 : 1 }}
         >
-          {isAvailable ? 'Заказать' : 'Нет в наличии'}
+          {isAvailable ? 'В корзину' : 'Нет в наличии'}
+        </button>
+
+        {/* Кнопка Оформить заявку (оставляем как есть, если нужна) */}
+        <Link 
+          to={`/order?productId=${id}`} 
+          className="button button--info product-card__button" /* другой цвет */
+          disabled={!isAvailable}
+          style={{ pointerEvents: !isAvailable ? 'none' : 'auto', opacity: !isAvailable ? 0.6 : 1, marginLeft: '8px' }}
+        >
+          {isAvailable ? 'Купить сразу' : 'Нет в наличии'}
         </Link>
       </div>
     </article>

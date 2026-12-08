@@ -61,3 +61,16 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ef4444; /* красный */
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  margin-left: 10px;
+}

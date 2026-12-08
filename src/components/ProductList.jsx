@@ -3,7 +3,7 @@ import ProductCard from './ProductCard';
 import { getProducts } from '../api/productsApi'; // Путь проверен по твоей структуре
 
 // Компонент принимает пропсы фильтрации от CatalogPage
-export default function ProductList({ searchQuery = '', selectedCategory = 'all' }) {
+export default function ProductList({ searchQuery = '', selectedCategory = 'all', onAddToCart }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -37,7 +37,7 @@ export default function ProductList({ searchQuery = '', selectedCategory = 'all'
   return (
     <div className="products-grid">
       {filteredProducts.map(product => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard key={product.id} product={product} onAddToCart={onAddToCart}/>
       ))}
     </div>
   );
