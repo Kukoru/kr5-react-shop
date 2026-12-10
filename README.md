@@ -1,16 +1,177 @@
-# React + Vite
+# Контрольная работа №5: Фронтенд-разработка
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Тема:** «Компонентная разработка на React с подготовкой к подключению Backend API»
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Основа проекта
 
-## React Compiler
+Проект **kr5-react-shop** является развитием интернет-магазина из КР №4. Логика интерактивности перенесена из процедурного JavaScript в компонентную архитектуру React. Проект демонстрирует переход от ручного управления DOM к декларативному подходу.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## Практическая работа №19
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**Выполнено:**
+
+- создан проект через Vite (`npm create vite@latest kr5-react-shop --template react`);
+- реализована структура папок: `src/components`, `src/pages`, `src/data`;
+- созданы функциональные компоненты: `Header`, `ProductCard`, `ProductList`;
+- реализован вывод товаров из массива данных через метод `.map()` с использованием пропсов;
+- настроена передача данных между компонентами через props;
+- использован атрибут `key` при выводе списков для оптимизации рендеринга;
+- добавлены базовые стили для сетки каталога.
+
+## Практическая работа №20
+
+**Тема:** «Управление состоянием: useState». **Выполнено:**
+
+- реализовано состояние поиска (`searchQuery`) и фильтрации по категориям (`selectedCategory`);
+- реализован счётчик добавленных товаров (`addedCount`) в шапке сайта;
+- настроено сохранение состояния корзины и счётчика в `localStorage` с использованием хука `useEffect`;
+- реализованы функции добавления товара в корзину и удаления товара;
+- реализован подсчёт итоговой суммы заказа.
+
+## Практическая работа №21
+
+**Тема:** «useEffect, формы и работа с хранилищем браузера». **Выполнено:**
+
+- создана controlled-форма заявки (`OrderPage.jsx`);
+- реализована базовая валидация полей (имя, email, телефон);
+- ошибки валидации выводятся в интерфейсе без использования `alert()`;
+- реализовано сохранение черновика формы в `localStorage` через эффект `useEffect`;
+- реализовано восстановление значений полей при перезагрузке страницы.
+
+## Практическая работа №22
+
+**Тема:** «Маршрутизация (React Router)». **Выполнено:**
+
+- подключен пакет `react-router-dom`;
+- настроены маршруты для страниц: Главная, Каталог, Карточка товара, Корзина, Заявка, О нас, Контакты;
+- реализована навигация через компонент `<Link>`;
+- реализована обработка несуществующих маршрутов (страница 404).
+
+## Практическая работа №23
+
+**Тема:** «Подготовка к подключению Backend API». **Выполнено:**
+
+- создан файл `src/api/productsApi.js` для имитации запросов к серверу;
+- реализована функция `getProducts()` с задержкой ответа (симуляция сети);
+- реализована загрузка товаров в компонентах каталога и карточки товара;
+- реализованы состояния загрузки (`loading`) и ошибок (`error`);
+- данные загружаются асинхронно при монтировании компонентов через `useEffect`.
+
+## Практическая работа №24
+
+**Тема:** «Интеграция Material UI». **Выполнено:**
+
+- установлены пакеты `@mui/material`, `@emotion/react`, `@emotion/styled`;
+- создана тема оформления (`src/theme/muiTheme.js`) и подключена через `ThemeProvider`;
+- подключен компонент `CssBaseline` для нормализации стилей;
+- обновлена шапка приложения с использованием компонентов `AppBar`, `Toolbar`, `Button`, `Badge`;
+- обновлены карточки товаров с использованием компонентов `Card`, `CardMedia`, `Typography`, `Chip`;
+- обновлены элементы управления каталогом с использованием `TextField`, `FormControl`, `Select`, `MenuItem`;
+- форма заявки обновлена с использованием компонентов `Paper`, `Stack`, `Alert`;
+- сохранён controlled-подход к полям формы;
+- ошибки формы выводятся через пропсы компонентов MUI;
+- добавлен `Alert` для сообщений об успешной отправке или ошибках загрузки;
+- не сломана маршрутизация React Router;
+- не сломан API-слой подготовки к бэкенду.
+
+## Повышенный уровень (самостоятельная доработка)
+
+Для получения максимального балла были реализованы дополнительные функции:
+
+- **Корзина товаров:** добавление товаров, удаление, изменение количества;
+- **Страница корзины (`CartPage.jsx`):** вывод выбранных товаров, подсчёт итоговой суммы;
+- **Счётчик корзины в шапке сайта:** показывает общее количество единиц товара;
+- **Сохранение в `localStorage`:** корзина и черновик формы не пропадают при перезагрузке страницы;
+- **Визуальное оформление:** использование готовых компонентов Material UI для единообразного стиля всего приложения;
+- **Расширение функционала:** создание страниц «О нас» и «Контакты», реализация адаптивности интерфейса.
+
+---
+
+## Структура проекта
+
+```text
+kr5-react-shop/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── api/
+│   │   └── productsApi.js
+│   ├── assets/
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   └── vite.svg
+│   ├── components/
+│   │   ├── CatalogControls.jsx
+│   │   ├── FormField.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Header.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── OrderForm.jsx
+│   │   ├── ProductCard.jsx
+│   │   ├── ProductList.jsx
+│   │   ├── ReviewCard.jsx
+│   │   └── WelcomeBanner.jsx
+│   ├── css/
+│   │   ├── CartPage.css
+│   │   ├── CatalogPage.css
+│   │   ├── Footer.css
+│   │   ├── Header.css
+│   │   ├── HomePage.css
+│   │   ├── index.css
+│   │   ├── NotFoundPage.css
+│   │   ├── OrderForm.css
+│   │   ├── OrderPage.css
+│   │   ├── ProductCard.css
+│   │   ├── ProductPage.css
+│   │   ├── responsive.css
+│   │   └── WelcomeBanner.css
+│   ├── hooks/
+│   │   └── useLocalStorage.js
+│   ├── pages/
+│   │   ├── AboutPage.jsx
+│   │   ├── CartPage.jsx
+│   │   ├── CatalogPage.jsx
+│   │   ├── ContactsPage.jsx
+│   │   ├── HomePage.jsx
+│   │   ├── NotFoundPage.jsx
+│   │   ├── OrderPage.jsx
+│   │   └── ProductPage.jsx
+│   ├── theme/
+│   │   └── muiTheme.js
+│   ├── utils/
+│   │   └── formValidation.js
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── .oxlintrc.json
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
+```
+
+---
+
+## Запуск проекта
+
+1. Установите зависимости:
+
+   ```bash
+   npm install
+   ```
+
+2. Запустите сервер разработки:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Откройте браузер по адресу `http://localhost:5173`

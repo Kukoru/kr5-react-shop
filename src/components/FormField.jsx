@@ -1,3 +1,4 @@
+// src/components/FormField.jsx
 import React from 'react';
 
 function FormField({ label, name, type = 'text', value, error, onChange, placeholder = '', as = 'input' }) {
@@ -12,24 +13,20 @@ function FormField({ label, name, type = 'text', value, error, onChange, placeho
     placeholder,
     'aria-invalid': !!error,
     'aria-describedby': error ? errorId : undefined,
-    className: `form-field__control ${error ? 'form-field__control--error' : ''}`
+    className: `form-field__control ${error ? 'form-field__control--error' : ''}`,
   };
 
   return (
     <div className="form-field">
-      <label className="form-field__label" htmlFor={fieldId}>
+      <label htmlFor={fieldId} className="form-field__label">
         {label}
       </label>
       {as === 'textarea' ? (
-        <textarea {...commonProps} rows="4"></textarea>
+        <textarea {...commonProps} rows="4" />
       ) : (
         <input {...commonProps} type={type} />
       )}
-      {error && (
-        <p className="form-field__error" id={errorId}>
-          {error}
-        </p>
-      )}
+      {error && <p id={errorId} className="form-field__error">{error}</p>}
     </div>
   );
 }
