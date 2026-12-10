@@ -130,8 +130,6 @@ kr5-react-shop/
 │   │   ├── ProductPage.css
 │   │   ├── responsive.css
 │   │   └── WelcomeBanner.css
-│   ├── hooks/
-│   │   └── useLocalStorage.js
 │   ├── pages/
 │   │   ├── AboutPage.jsx
 │   │   ├── CartPage.jsx

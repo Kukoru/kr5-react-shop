@@ -8,7 +8,7 @@ export default function OrderForm() {
   const searchParams = new URLSearchParams(location.search);
   const productId = searchParams.get('productId');
 
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState(null); // Теперь стейт внутри компонента
 
@@ -25,7 +25,7 @@ export default function OrderForm() {
     async function fetchData() {
       try {
         const data = await getProducts();
-        setProducts(data);
+        // setProducts(data);
         
         if (productId) {
           const found = data.find(p => String(p.id) === productId);
