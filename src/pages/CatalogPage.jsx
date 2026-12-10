@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ProductList from '../components/ProductList';
-import '../css/CatalogPage.css'; // Создадим этот файл чуть позже
+import '../css/CatalogPage.css'; 
 
 export default function CatalogPage({ onAdd }) {
   const [searchQuery, setSearchQuery] = useState('');
