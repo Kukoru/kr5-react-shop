@@ -1,0 +1,77 @@
+.cart-page {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.cart-page h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: var(--color-text-dark);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Расстояние между карточками товаров */
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cart-item__title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.cart-item__price {
+  font-size: 1rem;
+  color: var(--color-gray);
+}
+
+.cart-empty-message,
+.cart-total {
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 20px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.cart-total {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.cart-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.cart-buttons button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cart-buttons button:hover {
+  opacity: 0.8;
+}

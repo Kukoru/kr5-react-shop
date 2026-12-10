@@ -1,6 +1,5 @@
-// js/data.js
-
 const products = [
+  
   {
     id: 1,
     title: 'Кофемашина Barista Home',

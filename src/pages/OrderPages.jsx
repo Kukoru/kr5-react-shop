@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import '../css/OrderPage.css';
 import FormField from '../components/FormField';
 import { validateOrderForm } from '../utils/formValidation';
+import { Alert } from '@mui/material';
 
 const ORDER_DRAFT_KEY = 'kr5-order-draft';
 
@@ -120,7 +121,9 @@ export default function OrderPage({ selectedProduct }) {
           </div>
 
           {formMessage && (
-            <p className="form-message">{formMessage}</p>
+            <Alert severity={isFormValid ? 'success' : 'warning'} sx={{ mt: 2 }}>
+              {formMessage}
+            </Alert>
           )}
         </form>
       </section>
